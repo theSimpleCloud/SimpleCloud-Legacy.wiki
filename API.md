@@ -35,17 +35,17 @@ SimpleCloud provides an API that you can use from everywhere. To use the API add
 
 # CloudAPI
 The CloudAPI class is accessible from everywhere in the network. It is used to get information about Services, Groups, Wrappers, Players, Templates and call events send messages.
-### Services
+## Services
 Services in SimpleCloud are all proxies and servers.
 To get all services use:
 
- CloudAPI.getInstance().getCloudServiceManager().getAllCachedObjects();
+    CloudAPI.getInstance().getCloudServiceManager().getAllCachedObjects();
 
 To get a specific service use:
 
- CloudAPI.getInstance().getCloudServiceManager().getCloudServiceByName("Lobby-1");
+    CloudAPI.getInstance().getCloudServiceManager().getCloudServiceByName("Lobby-1");
 
-### Groups
+## Groups
 Services in SimpleCloud are all proxies and servers.
 To get all groups use:
 
@@ -82,3 +82,38 @@ You don't need to call any of these methods. The settings of the group will be s
 
 This is ok too. The cloud will use the template and max-players of the group. The service number will be generated automatically. Only the memory will be overridden.
 
+## CloudPlayer
+To get a CloudPlayer use:
+
+## CommunicationPromise
+Often when you call an API method you get an `ICommunicationPromise` back. This is done when the cloud cannot deliver the result immediately. Here are ways to deal with the promise.
+
+        ICloudService service = CloudAPI.getInstance().getCloudServiceManager().getCloudServiceByName("BW-1");
+        ICommunicationPromise<ICloudPlayer> promise = CloudAPI.getInstance().getCloudPlayerManager().getCloudPlayer("Fllip");
+        promise.then(player -> player.connect(service));
+
+The `then` method is called with the result and only if the request was successful. So if the player is not online `then` is never called. To catch the failure or print it use:
+
+        promise.then(player -> player.connect(service)).throwFailure();
+
+This method will just throw the failure. It is sometimes useful if you just want to see if an error occurs but it doesn't catch the error.
+
+        promise.addListener(resultPromise -> {
+            if (resultPromise.isSuccess()) {
+                ICloudPlayer cloudPlayer = promise.get();
+                cloudPlayer.connect(service);
+            } else {
+                //handle failure
+                Throwable cause = resultPromise.cause(); //the cause of the failure.
+            }
+        });
+
+There are also blocking methods to get the result:
+
+        ICloudPlayer player = promise.getBlocking();
+
+This method waits for the promise to complete and returns the result if the request was successful. If it wasn't the cause will be thrown.
+
+        ICloudPlayer player = promise.getBlockingOrNull();
+
+This method waits for the promise to complete and returns the result if the request was successful. If it wasn't this methods returns `null`.
