@@ -7,9 +7,9 @@ Fist, you need to create a class. The class must implement ICommandHandler and m
 			permission = "command.test.use")
 	public class YourCommand implements ICommandHandler {
 
-The command type can be INAGME, CONSOLE and CONSOLE_AND_INGAME.
-If the type is CONSOLE or CONSOLE_AND_INGAME the command will have the /cloud prefix.
-If the type is INAGME the command will only be executable by players.
+The command type can be `INAGME`, `CONSOLE` and `CONSOLE_AND_INGAME`.
+If the type is `CONSOLE` or `CONSOLE_AND_INGAME` the command will have the /cloud prefix.
+If the type is `INAGME` the command will only be executable by players.
 
 The following example is without any parameters.
 
