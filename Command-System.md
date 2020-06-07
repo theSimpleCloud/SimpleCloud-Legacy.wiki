@@ -32,15 +32,15 @@ The next example creates a command with one fixed argument.
 
     }
 
-The annotation @CommandSubPath can have a path as an argument. In this path, you write fixed and not fixed arguments.
+The annotation `@CommandSubPath` can have a path as an argument. In this path, you write fixed and not fixed arguments.
 
-Fixed arguments are arguments without the `<>`. They are fix and you have to type them as they are when executing the command.
+Fixed arguments are arguments without the `<>`. They are fixed and you have to type them as they are when executing the command.
 Non-fixed arguments are arguments without `<>`. They are like variables.
 Example: 
 
     @CommandSubPath(path = "execute <service>")
 
-The argument "execute" is fixed. The argument "<service>" can be anything the user types here. To get the argument the user typed there you can use the @CommandArgument annotation. The annotation has a name-value which shall be exactly the one from the @CommandSubPath without the `<>`.
+The argument "execute" is fixed. The argument "<service>" can be anything the user types here. To get the argument the user typed there you can use the `@CommandArgument` annotation. The annotation has a name-value which shall be exactly the one from the `@CommandSubPath` without the `<>`.
 The full command will look like this:
 
     @CommandSubPath(path = "execute <service>") //creates a command with one fixed and one parameter (/test execute <name>)
@@ -60,7 +60,7 @@ Another example:
     }
 
 You don't have to use a `String` as argument type every time. It is also possible to use other supported types.
-Supported types are Integer, Boolean, Double, Float, ITemplate, ICloudServiceGroup and every enum.
+Supported types are `Integer`, `Boolean`, `Double`, `Float`, `ITemplate`, `ICloudServiceGroup` and every enum.
 So a command can look like this:
 
     @CommandSubPath(path = "execute <name>") //creates a command with one fixed and one parameter (/test execute <name>)
