@@ -69,3 +69,7 @@ So a command can look like this:
     }
 
 ### Registering a command
+To register a command you need to have the launcher dependency in your pom.xml file. You can find the dependency in the API tab.
+If you have it you can register the command:
+
+        Launcher.getInstance().getCommandManager().registerCommand(yourCloudModule, new YourCommand());
