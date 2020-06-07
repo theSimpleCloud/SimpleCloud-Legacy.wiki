@@ -83,7 +83,17 @@ You don't need to call any of these methods. The settings of the group will be s
 This is ok too. The cloud will use the template and max-players of the group. The service number will be generated automatically. Only the memory will be overridden.
 
 ## CloudPlayer
-To get a CloudPlayer use:
+There are two ways to get a `CloudPlayer`.
+The first one is used if you're wiriting a module ore the player is currently connected to the server the plugin is running on.
+
+         ICloudPlayer player = CloudAPI.getInstance().getCloudPlayerManager().getCachedCloudPlayer("Fllip");
+
+This method returns the CloudPlayer from the cache.
+The second one is used if the player is not connected to the server your plugin is running on.
+
+        ICommunicationPromise<ICloudPlayer> promise = CloudAPI.getInstance().getCloudPlayerManager().getCloudPlayer("Fllip");
+
+This method sends a request to the manager and returns the `CloudPlayer` if he is online.
 
 ## CommunicationPromise
 Often when you call an API method you get an `ICommunicationPromise` back. This is done when the cloud cannot deliver the result immediately. Here are ways to deal with the promise.
@@ -107,6 +117,8 @@ This method will just throw the failure. It is sometimes useful if you just want
                 Throwable cause = resultPromise.cause(); //the cause of the failure.
             }
         });
+
+Please note that `then` and all listeners added to the promise are called in a different thread.
 
 There are also blocking methods to get the result:
 
